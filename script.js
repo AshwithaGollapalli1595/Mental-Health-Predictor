@@ -1,4 +1,4 @@
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://mental-health-predictor-l1ux.onrender.com/";
 
 const KNOWN_COUNTRIES = [
   "India",
