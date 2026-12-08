@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Are You Really Doing? — Student Wellness Check-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Decorative floating background shapes and leaves (non-interactive) -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="blob blob-blue"></div>
+    <div class="blob blob-lilac"></div>
+    <div class="blob blob-green"></div>
+
+    <svg class="floating-leaf leaf-1" viewBox="0 0 64 64" fill="none">
+      <path d="M52 12C28 12 14 26 12 52C38 50 52 36 52 12Z" fill="#D3E5FA" fill-opacity="0.7" />
+      <path d="M14 50C26 38 37 27 50 14" stroke="#1A5CD0" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round" />
+    </svg>
+
+    <svg class="floating-leaf leaf-2" viewBox="0 0 64 64" fill="none">
+      <path d="M14 16C34 10 50 22 52 46C30 48 16 36 14 16Z" fill="#EDE0FC" fill-opacity="0.75" />
+      <path d="M50 44C39 34 28 25 16 18" stroke="#B18CF0" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round" />
+    </svg>
+
+    <svg class="floating-leaf leaf-3" viewBox="0 0 64 64" fill="none">
+      <path d="M48 14C26 16 14 30 16 52C38 50 50 36 48 14Z" fill="#E2FACD" fill-opacity="0.75" />
+      <path d="M18 50C27 38 36 28 46 16" stroke="#101828" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- Non-blocking click/tap ripple overlay -->
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <nav class="nav-inner container" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i data-lucide="sprout"></i>
+        </span>
+        <span class="brand-text">MindPulse</span>
+      </a>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div id="nav-menu" class="nav-menu">
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#check-in" class="nav-link">Check-in</a>
+        <a href="#self-care" class="nav-link">Self-care</a>
+        <a href="#about-model" class="nav-link">About</a>
+        <a href="#check-in" class="btn btn-nav nav-cta">
+          <span>Start check-in</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero container">
+      <div class="hero-copy reveal">
+        <h1>How are you <span class="hero-highlight">really doing?</span></h1>
+        <p class="hero-lead">
+          Take a gentle two-minute check-in on your screen habits, study load, sleep, and stress.
+        </p>
+        <div class="hero-actions">
+          <a href="#check-in" id="hero-start-btn" class="btn btn-primary btn-lg">
+            <span>Start check-in</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">
+            <span>See how it works</span>
+          </a>
+        </div>
+        <p class="hero-note">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <span>Private, browser-only check-in &middot; Estimate only, not a diagnosis</span>
+        </p>
+      </div>
+
+      <div class="hero-media reveal">
+        <div class="photo-frame">
+          <img
+            src="assets/hero-students.jpg"
+            alt="A diverse group of college students collaborating calmly around a laptop in a sunlit lecture hall"
+            width="1200"
+            height="675"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How It Works (Lavender alternating band) -->
+    <section id="how-it-works" class="section section-lavender">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker kicker-pill">Simple &amp; calm</span>
+          <h2>How it works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="info-card reveal">
+            <div class="icon-badge icon-blue" aria-hidden="true">
+              <i data-lucide="sliders-horizontal"></i>
+            </div>
+            <h3>1. Share your daily rhythm</h3>
+            <p>Walk through three short steps covering your profile, screen habits, sleep, and stress.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="icon-badge icon-lilac" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3>2. Get a wellness estimate</h3>
+            <p>Your snapshot is scored on a 10-point scale from patterns observed across student survey data.</p>
+          </article>
+
+          <article class="info-card reveal">
+            <div class="icon-badge icon-green" aria-hidden="true">
+              <i data-lucide="sun"></i>
+            </div>
+            <h3>3. Explore gentle next steps</h3>
+            <p>Review your wellness band alongside three practical self-care ideas tailored to your routine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Multi-step Check-in Form -->
+    <section id="check-in" class="section container">
+      <div class="section-head reveal">
+        <span class="section-kicker">3-step reflection</span>
+        <h2>Your daily check-in</h2>
+      </div>
+
+      <div class="checkin-card reveal">
+        <!-- Progress Header -->
+        <div class="progress-wrap" aria-label="Check-in progress">
+          <div class="progress-meta">
+            <span id="step-counter" class="step-counter">Step 1 of 3</span>
+            <span id="step-title-inline" class="step-title-inline">About you</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" id="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <ol class="step-pills">
+            <li class="step-pill is-active" data-step-indicator="1">
+              <span class="pill-num">1</span>
+              <span>About you</span>
+            </li>
+            <li class="step-pill" data-step-indicator="2">
+              <span class="pill-num">2</span>
+              <span>Screen habits</span>
+            </li>
+            <li class="step-pill" data-step-indicator="3">
+              <span class="pill-num">3</span>
+              <span>Routine &amp; stress</span>
+            </li>
+          </ol>
+        </div>
+
+        <form id="predictor-form" novalidate>
+          <!-- STEP 1: About you -->
+          <fieldset class="form-step is-active" data-step="1">
+            <legend class="sr-only">About you</legend>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Age" class="field-label">How old are you?</label>
+                <output id="Age-output" for="Age" class="value-pill">21 years</output>
+              </div>
+              <input
+                type="range"
+                id="Age"
+                name="Age"
+                class="range-slider"
+                min="10"
+                max="100"
+                step="1"
+                value="21"
+              />
+              <div class="range-scale">
+                <span>10 yrs</span>
+                <span>100 yrs</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span id="gender-label" class="field-label">Gender</span>
+              <div class="chip-grid" role="radiogroup" aria-labelledby="gender-label">
+                <label class="chip">
+                  <input type="radio" name="Gender" value="Male" checked />
+                  <span class="chip-face">Male</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Gender" value="Female" />
+                  <span class="chip-face">Female</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="country-search" class="field-label">Country</label>
+              <p class="field-hint">Search the countries the model recognizes, or choose &ldquo;Other&rdquo;.</p>
+
+              <div class="combobox" id="country-combobox">
+                <div class="combobox-input-wrap">
+                  <i data-lucide="search" class="combobox-icon" aria-hidden="true"></i>
+                  <input
+                    type="text"
+                    id="country-search"
+                    class="combobox-input"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="country-listbox"
+                    aria-activedescendant=""
+                    value="India"
+                    placeholder="Search country or choose Other..."
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    id="country-toggle"
+                    class="combobox-btn"
+                    aria-label="Toggle country list"
+                    tabindex="-1"
+                  >
+                    <i data-lucide="chevron-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <input type="hidden" id="Country" name="Country" value="India" />
+                <ul id="country-listbox" class="combobox-list hidden" role="listbox" aria-label="Countries"></ul>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span id="academic-label" class="field-label">Academic level</span>
+              <div class="chip-grid" role="radiogroup" aria-labelledby="academic-label">
+                <label class="chip">
+                  <input type="radio" name="Academic_Level" value="High School" />
+                  <span class="chip-face">High School</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Academic_Level" value="Undergraduate" checked />
+                  <span class="chip-face">Undergraduate</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Academic_Level" value="Graduate" />
+                  <span class="chip-face">Graduate</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2: Screen habits -->
+          <fieldset class="form-step" data-step="2" hidden>
+            <legend class="sr-only">Screen habits</legend>
+
+            <div class="field-group">
+              <span id="platform-label" class="field-label">Most used social platform</span>
+              <div class="chip-grid chip-grid-platforms" role="radiogroup" aria-labelledby="platform-label">
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="Instagram" checked />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    <span>Instagram</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="TikTok" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    <span>TikTok</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="Facebook" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    <span>Facebook</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="LinkedIn" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    <span>LinkedIn</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="YouTube" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 16 12 10 15" fill="currentColor" stroke="none"/></svg>
+                    <span>YouTube</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="Twitter" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    <span>Twitter</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="Snapchat" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.8 0-4.5 2-4.5 5v2c-.9.3-1.8.2-2.2.6-.3.3 0 1 .9 1.3-.3 2-1.8 3.2-3.2 3.7.7.6 1.7.8 2.6.9.4.8 1.2 1.1 2 1.1.9 0 1.4.4 2.4.9.7.3 1.4.5 2 .5s1.3-.2 2-.5c1-.5 1.5-.9 2.4-.9.8 0 1.6-.3 2-1.1.9-.1 1.9-.3 2.6-.9-1.4-.5-2.9-1.7-3.2-3.7.9-.3 1.2-1 .9-1.3-.4-.4-1.3-.3-2.2-.6V8c0-3-1.7-5-4.5-5z"/></svg>
+                    <span>Snapchat</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="WhatsApp" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 9.5c.3 1.8 2.2 3.7 4 4l1.2-1.2"/></svg>
+                    <span>WhatsApp</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="Line" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11c0-4.4-4-8-9-8s-9 3.6-9 8c0 4 3.3 7.3 7.8 7.9.3.1.7.2.8.5l.3 1.4c.1.5.4.6.8.3 3.7-2.2 8.3-5.6 8.3-10.1z"/></svg>
+                    <span>Line</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="VKontakte" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 9l2.5 6M9.5 15l2.5-6M13.5 9v6M13.5 12l3-3M13.5 12l3 3"/></svg>
+                    <span>VKontakte</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="KakaoTalk" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="11" rx="9" ry="7"/><path d="M8.5 17.5L7 21l4-2.5"/></svg>
+                    <span>KakaoTalk</span>
+                  </span>
+                </label>
+
+                <label class="chip chip-platform">
+                  <input type="radio" name="Most_Used_Platform" value="WeChat" />
+                  <span class="chip-face">
+                    <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="10" r="6"/><path d="M14.5 14a5 5 0 1 0 5-5"/></svg>
+                    <span>WeChat</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span id="purpose-label" class="field-label">Primary purpose of use</span>
+              <div class="chip-grid" role="radiogroup" aria-labelledby="purpose-label">
+                <label class="chip">
+                  <input type="radio" name="Purpose_of_Use" value="Networking" />
+                  <span class="chip-face">Networking</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Purpose_of_Use" value="Education" />
+                  <span class="chip-face">Education</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Purpose_of_Use" value="Entertainment" checked />
+                  <span class="chip-face">Entertainment</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Purpose_of_Use" value="News" />
+                  <span class="chip-face">News</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Avg_Daily_Usage_Hours" class="field-label">Average daily social media time</label>
+                <output id="Avg_Daily_Usage_Hours-output" for="Avg_Daily_Usage_Hours" class="value-pill">4.5 hrs / day</output>
+              </div>
+              <input
+                type="range"
+                id="Avg_Daily_Usage_Hours"
+                name="Avg_Daily_Usage_Hours"
+                class="range-slider"
+                min="0"
+                max="24"
+                step="0.1"
+                value="4.5"
+              />
+              <div class="range-scale">
+                <span>0 hrs</span>
+                <span>12 hrs</span>
+                <span>24 hrs</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Daily_Unlocks" class="field-label">Daily phone unlocks</label>
+                <output id="Daily_Unlocks-output" for="Daily_Unlocks" class="value-pill">65 unlocks / day</output>
+              </div>
+              <input
+                type="range"
+                id="Daily_Unlocks"
+                name="Daily_Unlocks"
+                class="range-slider"
+                min="0"
+                max="300"
+                step="1"
+                value="65"
+              />
+              <div class="range-scale">
+                <span>0 unlocks</span>
+                <span>150 unlocks</span>
+                <span>300 unlocks</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3: Routine and stress -->
+          <fieldset class="form-step" data-step="3" hidden>
+            <legend class="sr-only">Routine and stress</legend>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Study_Hours" class="field-label">Study hours per day</label>
+                <output id="Study_Hours-output" for="Study_Hours" class="value-pill">3.5 hrs / day</output>
+              </div>
+              <input
+                type="range"
+                id="Study_Hours"
+                name="Study_Hours"
+                class="range-slider"
+                min="0"
+                max="24"
+                step="0.1"
+                value="3.5"
+              />
+              <div class="range-scale">
+                <span>0 hrs</span>
+                <span>12 hrs</span>
+                <span>24 hrs</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Physical_Activity_Hours" class="field-label">Physical activity per day</label>
+                <output id="Physical_Activity_Hours-output" for="Physical_Activity_Hours" class="value-pill">1.0 hr / day</output>
+              </div>
+              <input
+                type="range"
+                id="Physical_Activity_Hours"
+                name="Physical_Activity_Hours"
+                class="range-slider"
+                min="0"
+                max="24"
+                step="0.1"
+                value="1.0"
+              />
+              <div class="range-scale">
+                <span>0 hrs</span>
+                <span>12 hrs</span>
+                <span>24 hrs</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="slider-header">
+                <label for="Sleep_Hours_Per_Night" class="field-label">Sleep hours per night</label>
+                <output id="Sleep_Hours_Per_Night-output" for="Sleep_Hours_Per_Night" class="value-pill">7.0 hrs / night</output>
+              </div>
+              <input
+                type="range"
+                id="Sleep_Hours_Per_Night"
+                name="Sleep_Hours_Per_Night"
+                class="range-slider"
+                min="0"
+                max="24"
+                step="0.1"
+                value="7.0"
+              />
+              <div class="range-scale">
+                <span>0 hrs</span>
+                <span>12 hrs</span>
+                <span>24 hrs</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span id="stress-label" class="field-label">Current stress level</span>
+              <div class="chip-grid" role="radiogroup" aria-labelledby="stress-label">
+                <label class="chip">
+                  <input type="radio" name="Stress_Level" value="Low" />
+                  <span class="chip-face">Low</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Stress_Level" value="Medium" checked />
+                  <span class="chip-face">Medium</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Stress_Level" value="High" />
+                  <span class="chip-face">High</span>
+                </label>
+                <label class="chip">
+                  <input type="radio" name="Stress_Level" value="Very High" />
+                  <span class="chip-face">Very High</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="error-box" class="error-box hidden" role="alert">
+            <i data-lucide="alert-circle" aria-hidden="true"></i>
+            <span id="error-message"></span>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" id="back-btn" class="btn btn-ghost hidden">
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+              <span>Back</span>
+            </button>
+
+            <div class="wizard-right">
+              <button type="button" id="next-btn" class="btn btn-primary">
+                <span>Next</span>
+                <i data-lucide="chevron-right" aria-hidden="true"></i>
+              </button>
+
+              <button type="submit" id="predict-btn" class="btn btn-primary hidden">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">See my wellness score</span>
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. Result Section (Full-width, hidden until prediction) -->
+    <section id="result-section" class="section container hidden" aria-live="polite">
+      <div class="result-shell">
+        <div class="result-main">
+          <div class="gauge-wrap">
+            <svg class="circular-gauge" viewBox="0 0 180 180" role="img" aria-labelledby="gauge-title">
+              <title id="gauge-title">Predicted Mental Health Score gauge out of 10</title>
+              <circle class="gauge-bg" cx="90" cy="90" r="74" />
+              <circle id="gauge-arc" class="gauge-arc" cx="90" cy="90" r="74" />
+            </svg>
+            <div class="gauge-center">
+              <span id="score-value" class="gauge-score"></span>
+              <span class="gauge-max">out of 10</span>
+            </div>
+          </div>
+
+          <div class="result-copy">
+            <div class="result-badge-row">
+              <span id="band-pill" class="band-pill"></span>
+              <span class="estimate-tag">Statistical estimate &middot; Not a diagnosis</span>
+            </div>
+            <h2 id="result-heading">Your check-in snapshot</h2>
+            <p id="band-explanation" class="result-explanation"></p>
+            <div class="result-actions">
+              <button type="button" id="edit-answers-btn" class="btn btn-ghost">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>Adjust answers</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-tips-panel">
+          <div class="tips-header">
+            <h3>3 gentle ideas for your routine</h3>
+            <span class="tips-disclaimer">General wellness tips based on your entered habits &mdash; not a model explanation</span>
+          </div>
+          <ul id="habit-tips-list" class="habit-tips-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Self-Care Tips (Lavender alternating band, GSAP ScrollTrigger 5-card deck) -->
+    <section id="self-care" class="section section-lavender">
+      <div class="container care-container">
+        <div class="section-head care-section-head">
+          <span class="section-kicker kicker-pill">Everyday care</span>
+          <h2>Small habits that support student wellbeing</h2>
+        </div>
+
+        <div id="care-deck" class="care-deck" aria-label="Student self-care cards">
+          <article class="care-card card-blue">
+            <div class="card-top">
+              <span class="card-num" aria-hidden="true">01</span>
+              <span class="card-suit" aria-hidden="true"><i data-lucide="moon"></i></span>
+            </div>
+            <div class="card-emblem" aria-hidden="true">
+              <i data-lucide="moon"></i>
+            </div>
+            <div class="card-body">
+              <h3>Sleep</h3>
+              <p>Keep a steady sleep and wake window, and dim screens 30 minutes before bed.</p>
+            </div>
+          </article>
+
+          <article class="care-card card-green">
+            <div class="card-top">
+              <span class="card-num" aria-hidden="true">02</span>
+              <span class="card-suit" aria-hidden="true"><i data-lucide="footprints"></i></span>
+            </div>
+            <div class="card-emblem" aria-hidden="true">
+              <i data-lucide="footprints"></i>
+            </div>
+            <div class="card-body">
+              <h3>Movement</h3>
+              <p>Take a brisk 15-minute walk or stretch between study blocks to reset your energy.</p>
+            </div>
+          </article>
+
+          <article class="care-card card-lilac">
+            <div class="card-top">
+              <span class="card-num" aria-hidden="true">03</span>
+              <span class="card-suit" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+            </div>
+            <div class="card-emblem" aria-hidden="true">
+              <i data-lucide="smartphone"></i>
+            </div>
+            <div class="card-body">
+              <h3>Screen breaks</h3>
+              <p>Step away from feeds every hour and silence non-essential alerts during focus time.</p>
+            </div>
+          </article>
+
+          <article class="care-card card-blue">
+            <div class="card-top">
+              <span class="card-num" aria-hidden="true">04</span>
+              <span class="card-suit" aria-hidden="true"><i data-lucide="wind"></i></span>
+            </div>
+            <div class="card-emblem" aria-hidden="true">
+              <i data-lucide="wind"></i>
+            </div>
+            <div class="card-body">
+              <h3>Breathing</h3>
+              <p>Try four slow cycles of inhaling for 4 seconds and exhaling for 6 seconds to settle tension.</p>
+            </div>
+          </article>
+
+          <article class="care-card card-green">
+            <div class="card-top">
+              <span class="card-num" aria-hidden="true">05</span>
+              <span class="card-suit" aria-hidden="true"><i data-lucide="heart-handshake"></i></span>
+            </div>
+            <div class="card-emblem" aria-hidden="true">
+              <i data-lucide="heart-handshake"></i>
+            </div>
+            <div class="card-body">
+              <h3>Reach out</h3>
+              <p>Share how your week is going with a friend, family member, or campus counselor early.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Important Note -->
+    <section id="about-model" class="section container">
+      <div class="about-card reveal">
+        <p class="about-caveat">
+          <strong>Important:</strong> This score is a statistical estimate based on general survey patterns, not a clinical assessment or medical diagnosis. If you are feeling overwhelmed, reaching out to a trusted person or campus counselor is always a good step.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Lavender with white dots) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="sprout"></i>
+          </span>
+          <span class="brand-text">MindPulse</span>
+        </div>
+        <p>Student wellness check-in &middot; Statistical estimate only, not a diagnosis.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#check-in">Check-in</a>
+        <a href="#self-care">Self-care</a>
+        <a href="#about-model">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
